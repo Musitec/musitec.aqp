@@ -193,7 +193,7 @@ function App() {
         <Header annonimousOrder={annonimousOrder} user={user} onEnterSession={onEnterSession} onLogout={onLogout} setLoading={setLoadingSession} showLogin={showLogin} setShowLogin={setShowLogin} updateUser={restoreSession} isChristmas={isChristmas}/>
         <main className="content">
           <Routes>
-            <Route path="/" element={<Home onClickProduct={onClickProduct} session={user!==null}/>}/>
+            <Route path="/" element={<Home onClickProduct={onClickProduct} session={user!==null} ischristmas={isChristmas}/>}/>
             <Route path="/products" element={<Catalog onClickProduct={onClickProduct}/>}/>
             <Route path="/product/:id" element={<Product onBuyClick={onBuyClick} onClickProduct={onClickProduct} isStaff={isStaff} session={user!==null}/>}/>
             <Route path="/about-us" element={<AboutUs/>}/>

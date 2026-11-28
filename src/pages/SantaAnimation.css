@@ -1,0 +1,36 @@
+.santa-animation {
+    width: clamp(180px, 28vw, 300px);
+    flex-shrink: 0;
+    overflow: visible;
+}
+.santa-illustration {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+.reindeer-legs {
+    transform-origin: center;
+    animation: reindeer-run 0.45s ease-in-out infinite alternate;
+}
+.reindeer-legs-delayed {
+    animation-delay: -0.22s;
+}
+@keyframes reindeer-run {
+    from {
+        transform: translateY(-2px);
+    }
+    to {
+        transform: translateY(3px);
+    }
+}
+@media (max-width: 600px) {
+    .santa-animation {
+        width: 145px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .reindeer-legs {
+        animation: none;
+    }
+}

@@ -5,6 +5,7 @@ import Discounts from "../components/discounts"
 import Popular from "../components/popular"
 import Proyects from "../components/proyects"
 import getErrorMessage from "../components/getError"
+import SantaAnimation from "./santaAnimation"
 import "./home.css"
 
 function SearchBar({ value, onSearch }) {
@@ -29,7 +30,7 @@ function SearchBar({ value, onSearch }) {
     )
 }
 
-function Home({onClickProduct,session}){
+function Home({onClickProduct,session, ischristmas}){
     const [discounts,setDiscounts]=useState([])
     const [loadingDiscount,setLoadingDiscount]=useState(true)
     const [errorDiscount, setErrorDiscount]=useState(null)
@@ -45,6 +46,7 @@ function Home({onClickProduct,session}){
         const fetchData = async () => {
             try {
                 const res = await api.get("products/discounts")
+                console.log(res.data.products)
                 setDiscounts(res.data.products || [])
             } catch (error) {
                 setErrorDiscount(getErrorMessage(error))
@@ -78,7 +80,15 @@ function Home({onClickProduct,session}){
         />
         <div className="container">
             <Proyects/>
-            <h1>Nuestros descuentos para ti</h1>
+            {!ischristmas&&(
+                <h1>Nuestros descuentos para ti</h1>
+            )}
+            {ischristmas&&(
+                <div className="discount-heading-row">
+                    <h1>Descuento navideño</h1>
+                    <SantaAnimation />
+                </div>
+            )}
             {session===false&&
                 <p className="discount-message-home">Solo valido para usuarios registrados.</p>
             }
