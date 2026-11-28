@@ -38,7 +38,7 @@ function App() {
   })
   const now= new Date()
   const month = now.getMonth()+1
-  const isChristmas = ((month >= 10) || (month<1))?true:false
+  const isChristmas = (month > 10)?true:false
   const isStaff = user?.role === "admin" || user?.role === "moderator"
   const getUser=(myUser)=>{
     localStorage.setItem("user", JSON.stringify(myUser))
