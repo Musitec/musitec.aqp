@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import SantaAnimation from "../pages/santaAnimation"
 import "./productSelected.css"
 
 const discountAdjust = (price, discount) => {
@@ -85,9 +86,15 @@ function ProductSelected({ product, onBuyClick, isStaff, session }) {
         }, 1000)
         return () => clearInterval(timer)
     }, [product.discount])
+    const discountChristmas=product.message==="merry christmas"
     return (
         <div className="product-selected-container">
-            <h2>{product.name}</h2>
+            <div className="discount-heading-row">
+                <h2>{product.name}</h2>
+                {discountChristmas&&(
+                    <SantaAnimation/>
+                )}
+            </div>
             <div className="product-selected-viewer">
                 <div className="product-selected-principal">
                     <div className="product-selected-principal-image">
@@ -96,6 +103,30 @@ function ProductSelected({ product, onBuyClick, isStaff, session }) {
                             src={image}
                             alt={product.name}
                         />
+                        {discountChristmas&&(
+                            <div className="christmas-ornaments">
+                                <div className="ornament ornament-1">
+                                    <span className="ornament-string"></span>
+                                    <span className="christmas-ball ball-red"></span>
+                                </div>
+                                <div className="ornament ornament-2">
+                                    <span className="ornament-string"></span>
+                                    <span className="christmas-ball ball-gold"></span>
+                                </div>
+                                <div className="ornament ornament-3">
+                                    <span className="ornament-string"></span>
+                                    <span className="christmas-ball ball-green"></span>
+                                </div>
+                                <div className="ornament ornament-4">
+                                    <span className="ornament-string"></span>
+                                    <span className="christmas-ball ball-blue"></span>
+                                </div>
+                                <div className="ornament ornament-5">
+                                    <span className="ornament-string"></span>
+                                    <span className="christmas-ball ball-red"></span>
+                                </div>
+                            </div>
+                        )}
                         {product.discount > 0 &&
                             <p className="product-selected-discount">
                                 Dsto: {product.discount}%
