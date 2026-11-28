@@ -226,28 +226,43 @@
 }
 .christmas-ornaments {
     position: absolute;
-    inset: 0;
-    pointer-events: none;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100%;
     z-index: 3;
+    pointer-events: none;
     overflow: hidden;
 }
-.christmas-ball {
+.ornament {
     position: absolute;
-    width: 27px;
-    height: 27px;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.ornament-string {
+    width: 1px;
+    background: rgba(230, 230, 230, 0.75);
+    box-shadow: 0 0 1px rgba(255, 255, 255, 0.4);
+}
+.christmas-ball {
+    position: relative;
+    width: 25px;
+    height: 25px;
     border-radius: 50%;
-    opacity: 0.65;
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    opacity: 0.7;
+    border: 1px solid rgba(255, 255, 255, 0.5);
     box-shadow:
-        inset -5px -5px 9px rgba(0, 0, 0, 0.2),
-        inset 4px 4px 8px rgba(255, 255, 255, 0.45),
+        inset -5px -5px 8px rgba(0, 0, 0, 0.2),
+        inset 4px 4px 7px rgba(255, 255, 255, 0.4),
         0 2px 5px rgba(0, 0, 0, 0.15);
 }
 .christmas-ball::before {
     content: "";
     position: absolute;
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     top: 5px;
     left: 6px;
     border-radius: 50%;
@@ -257,63 +272,95 @@
 .christmas-ball::after {
     content: "";
     position: absolute;
-    width: 7px;
+    width: 6px;
     height: 5px;
     top: -5px;
     left: 9px;
-    border: 1.5px solid rgba(220, 220, 220, 0.9);
+    border: 1px solid rgba(220, 220, 220, 0.9);
     border-bottom: none;
-    border-radius: 5px 5px 0 0;
+    border-radius: 4px 4px 0 0;
 }
 .ball-red {
-    background: radial-gradient(circle at 35% 30%, #ff8b8b, #d71935 65%, #800d20);
+    background: radial-gradient(
+        circle at 35% 30%,
+        #ff9999,
+        #d71935 65%,
+        #800d20
+    );
 }
 .ball-gold {
-    background: radial-gradient(circle at 35% 30%, #fff0a8, #e6ae28 65%, #94630b);
+    background: radial-gradient(
+        circle at 35% 30%,
+        #fff0a8,
+        #e6ae28 65%,
+        #94630b
+    );
 }
 .ball-green {
-    background: radial-gradient(circle at 35% 30%, #9af0b0, #168a4a 65%, #07552b);
+    background: radial-gradient(
+        circle at 35% 30%,
+        #9af0b0,
+        #168a4a 65%,
+        #07552b
+    );
 }
 .ball-blue {
-    background: radial-gradient(circle at 35% 30%, #9bdcff, #2586ce 65%, #124a85);
+    background: radial-gradient(
+        circle at 35% 30%,
+        #9bdcff,
+        #2586ce 65%,
+        #124a85
+    );
 }
-.christmas-ball:nth-child(1) {
-    top: 12%;
-    left: 12%;
+.ornament-1 {
+    right: 12px;
 }
-.christmas-ball:nth-child(2) {
-    top: 23%;
-    right: 17%;
+.ornament-1 .ornament-string {
+    height: 45px;
 }
-.christmas-ball:nth-child(3) {
-    top: 48%;
-    left: 8%;
+.ornament-1 .christmas-ball {
+    width: 27px;
+    height: 27px;
 }
-.christmas-ball:nth-child(4) {
-    top: 62%;
-    right: 10%;
+.ornament-2 {
+    right: 48px;
 }
-.christmas-ball:nth-child(5) {
-    top: 78%;
-    left: 30%;
+.ornament-2 .ornament-string {
+    height: 90px;
 }
-.christmas-ball:nth-child(6) {
-    top: 38%;
-    right: 40%;
+.ornament-2 .christmas-ball {
+    width: 20px;
+    height: 20px;
 }
-.ball-small {
+.ornament-3 {
+    right: 5px;
+}
+.ornament-3 .ornament-string {
+    height: 145px;
+}
+.ornament-3 .christmas-ball {
+    width: 23px;
+    height: 23px;
+}
+.ornament-4 {
+    right: 42px;
+}
+.ornament-4 .ornament-string {
+    height: 200px;
+}
+.ornament-4 .christmas-ball {
+    width: 29px;
+    height: 29px;
+}
+.ornament-5 {
+    right: 10px;
+}
+.ornament-5 .ornament-string {
+    height: 250px;
+}
+.ornament-5 .christmas-ball {
     width: 17px;
     height: 17px;
-}
-.ball-small::before {
-    width: 4px;
-    height: 4px;
-    top: 3px;
-    left: 4px;
-}
-.ball-small::after {
-    left: 5px;
-    width: 5px;
 }
 @media(max-width:1024px){
     .show-discount-container{
