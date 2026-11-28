@@ -144,6 +144,144 @@
     font-size: 30px;
     color: rgb(0,40,120);
 }
+.christmas-ornaments-product {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+}
+.product-ornament {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.product-ornament-string {
+    width: 1px;
+    background: rgba(230, 230, 230, 0.75);
+    box-shadow: 0 0 1px rgba(255, 255, 255, 0.4);
+}
+.product-christmas-ball {
+    position: relative;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    opacity: 0.7;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow:
+        inset -5px -5px 8px rgba(0, 0, 0, 0.2),
+        inset 4px 4px 7px rgba(255, 255, 255, 0.4),
+        0 2px 5px rgba(0, 0, 0, 0.15);
+}
+.product-christmas-ball::before {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    top: 5px;
+    left: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    filter: blur(1px);
+}
+.product-christmas-ball::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 5px;
+    top: -5px;
+    left: 9px;
+    border: 1px solid rgba(220, 220, 220, 0.9);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+}
+.ball-red {
+    background: radial-gradient(
+        circle at 35% 30%,
+        #ff9999,
+        #d71935 65%,
+        #800d20
+    );
+}
+.ball-gold {
+    background: radial-gradient(
+        circle at 35% 30%,
+        #fff0a8,
+        #e6ae28 65%,
+        #94630b
+    );
+}
+.ball-green {
+    background: radial-gradient(
+        circle at 35% 30%,
+        #9af0b0,
+        #168a4a 65%,
+        #07552b
+    );
+}
+.ball-blue {
+    background: radial-gradient(
+        circle at 35% 30%,
+        #9bdcff,
+        #2586ce 65%,
+        #124a85
+    );
+}
+.ornament-1 {
+    right: 12px;
+}
+.ornament-1 .roduct-ornament-string {
+    height: 45px;
+}
+.ornament-1 .product-christmas-ball {
+    width: 27px;
+    height: 27px;
+}
+.ornament-2 {
+    right: 48px;
+}
+.ornament-2 .product-ornament-string {
+    height: 90px;
+}
+.ornament-2 .product-christmas-ball {
+    width: 20px;
+    height: 20px;
+}
+.ornament-3 {
+    right: 5px;
+}
+.ornament-3 .product-ornament-string {
+    height: 145px;
+}
+.ornament-3 .product-christmas-ball {
+    width: 23px;
+    height: 23px;
+}
+.ornament-4 {
+    right: 42px;
+}
+.ornament-4 .product-ornament-string {
+    height: 200px;
+}
+.ornament-4 .product-christmas-ball {
+    width: 29px;
+    height: 29px;
+}
+.ornament-5 {
+    right: 10px;
+}
+.ornament-5 .product-ornament-string {
+    height: 250px;
+}
+.ornament-5 .product-christmas-ball {
+    width: 17px;
+    height: 17px;
+}
 @media(max-width:1080px){
     .products-container{
         grid-template-columns: repeat(3,minmax(0, 1fr));
@@ -156,7 +294,7 @@
 }
 @media(max-width:580px){
     .product-container{
-        height: 250px;
+        height: 270px;
         gap: 5px;
     }
     .product-image-viewer{
@@ -187,5 +325,55 @@
     }
     .product-price-new{
         font-size: 14px;
+    }
+    .ornament-1 {
+        right: 6px;
+    }
+    .ornament-1 .roduct-ornament-string {
+        height: 24px;
+    }
+    .ornament-1 .product-christmas-ball {
+        width: 18px;
+        height: 18px;
+    }
+    .ornament-2 {
+        right: 8px;
+    }
+    .ornament-2 .product-ornament-string {
+        height: 48px;
+    }
+    .ornament-2 .product-christmas-ball {
+        width: 12px;
+        height: 12px;
+    }
+    .ornament-3 {
+        right: 2px;
+    }
+    .ornament-3 .product-ornament-string {
+        height: 40px;
+    }
+    .ornament-3 .product-christmas-ball {
+        width: 15px;
+        height: 15px;
+    }
+    .ornament-4 {
+        right: 35px;
+    }
+    .ornament-4 .product-ornament-string {
+        height: 50px;
+    }
+    .ornament-4 .product-christmas-ball {
+        width: 14px;
+        height: 14px;
+    }
+    .ornament-5 {
+        right: 10px;
+    }
+    .ornament-5 .product-ornament-string {
+        height: 60px;
+    }
+    .ornament-5 .product-christmas-ball {
+        width: 9px;
+        height: 9px;
     }
 }

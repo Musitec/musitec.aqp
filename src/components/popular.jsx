@@ -84,26 +84,26 @@ function ShowPopular({product,onClickProduct}){
             <div className="product-image-viewer">
                 <img className={`product-image ${fade ? "show" : "hide"}`} src={image} alt={product.name} />
                 {discountChristmas&&(
-                    <div className="christmas-ornaments">
-                        <div className="ornament ornament-1">
-                            <span className="ornament-string"></span>
-                            <span className="christmas-ball ball-red"></span>
+                    <div className="christmas-ornaments-product">
+                        <div className="product-ornament ornament-1">
+                            <span className="product-ornament-string"></span>
+                            <span className="product-christmas-ball ball-red"></span>
                         </div>
-                        <div className="ornament ornament-2">
-                            <span className="ornament-string"></span>
-                            <span className="christmas-ball ball-gold"></span>
+                        <div className="product-ornament ornament-2">
+                            <span className="product-ornament-string"></span>
+                            <span className="product-christmas-ball ball-gold"></span>
                         </div>
-                        <div className="ornament ornament-3">
-                            <span className="ornament-string"></span>
-                            <span className="christmas-ball ball-green"></span>
+                        <div className="product-ornament ornament-3">
+                            <span className="product-ornament-string"></span>
+                            <span className="product-christmas-ball ball-green"></span>
                         </div>
-                        <div className="ornament ornament-4">
-                            <span className="ornament-string"></span>
-                            <span className="christmas-ball ball-blue"></span>
+                        <div className="product-ornament ornament-4">
+                            <span className="product-ornament-string"></span>
+                            <span className="product-christmas-ball ball-blue"></span>
                         </div>
-                        <div className="ornament ornament-5">
-                            <span className="ornament-string"></span>
-                            <span className="christmas-ball ball-red"></span>
+                        <div className="product-ornament ornament-5">
+                            <span className="product-ornament-string"></span>
+                            <span className="product-christmas-ball ball-red"></span>
                         </div>
                     </div>
                 )}
