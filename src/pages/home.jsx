@@ -46,7 +46,6 @@ function Home({onClickProduct,session, ischristmas}){
         const fetchData = async () => {
             try {
                 const res = await api.get("products/discounts")
-                console.log(res.data.products)
                 setDiscounts(res.data.products || [])
             } catch (error) {
                 setErrorDiscount(getErrorMessage(error))

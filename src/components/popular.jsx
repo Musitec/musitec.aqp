@@ -68,6 +68,7 @@ function ShowPopular({product,onClickProduct}){
         return product.stock ?? 0
     }
     const totalStock = getTotalStock(product)
+    const discountChristmas=product.message==="merry christmas"
     return(
         <div 
             className="product-container"
@@ -82,6 +83,30 @@ function ShowPopular({product,onClickProduct}){
             }}>
             <div className="product-image-viewer">
                 <img className={`product-image ${fade ? "show" : "hide"}`} src={image} alt={product.name} />
+                {discountChristmas&&(
+                    <div className="christmas-ornaments">
+                        <div className="ornament ornament-1">
+                            <span className="ornament-string"></span>
+                            <span className="christmas-ball ball-red"></span>
+                        </div>
+                        <div className="ornament ornament-2">
+                            <span className="ornament-string"></span>
+                            <span className="christmas-ball ball-gold"></span>
+                        </div>
+                        <div className="ornament ornament-3">
+                            <span className="ornament-string"></span>
+                            <span className="christmas-ball ball-green"></span>
+                        </div>
+                        <div className="ornament ornament-4">
+                            <span className="ornament-string"></span>
+                            <span className="christmas-ball ball-blue"></span>
+                        </div>
+                        <div className="ornament ornament-5">
+                            <span className="ornament-string"></span>
+                            <span className="christmas-ball ball-red"></span>
+                        </div>
+                    </div>
+                )}
                 {product.discount>0&&<p className="product-discount">Dsto: {product.discount}%</p>}
                 {(totalStock>0&&totalStock<10)&&<p className="product-stock">Solo quedan {totalStock}.</p>}
                 {totalStock===0&&<p className="product-empty">Agotado</p>}
