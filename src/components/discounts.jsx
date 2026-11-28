@@ -158,6 +158,7 @@ function ShowDiscount({product,onClickProduct,progress,onHover,transitioning}){
             setFade(true)
         }, 150)
     }
+    const discountChristmas=product.message==="merry christmas"
     return(
         <div 
             className={`scroll-container ${transitioning ? "fade-out" : "fade-in"}`}
@@ -175,6 +176,14 @@ function ShowDiscount({product,onClickProduct,progress,onHover,transitioning}){
                 >
                     <div className="discount-image-viewer">
                        <img className={`discount-image ${fade ? "show" : "hide"}`} src={image} alt={product.name} />
+                       <div className="christmas-ornaments">
+                            <span className="christmas-ball ball-red"></span>
+                            <span className="christmas-ball ball-gold"></span>
+                            <span className="christmas-ball ball-green"></span>
+                            <span className="christmas-ball ball-blue"></span>
+                            <span className="christmas-ball ball-red ball-small"></span>
+                            <span className="christmas-ball ball-gold ball-small"></span>
+                        </div>
                        <p className="discount-info">Dsto: {product.discount}%</p>
                         {(product.stock>0&&product.stock<=10)&&<div className="discount-stock"><p>Solo quedan: {product.stock}</p></div>}
                     </div>

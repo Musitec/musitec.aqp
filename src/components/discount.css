@@ -224,6 +224,97 @@
     background: linear-gradient(90deg, #ff3c3c, #ff9900);
     transition: width 0.1s linear;
 }
+.christmas-ornaments {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    overflow: hidden;
+}
+.christmas-ball {
+    position: absolute;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    opacity: 0.65;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow:
+        inset -5px -5px 9px rgba(0, 0, 0, 0.2),
+        inset 4px 4px 8px rgba(255, 255, 255, 0.45),
+        0 2px 5px rgba(0, 0, 0, 0.15);
+}
+.christmas-ball::before {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    top: 5px;
+    left: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    filter: blur(1px);
+}
+.christmas-ball::after {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 5px;
+    top: -5px;
+    left: 9px;
+    border: 1.5px solid rgba(220, 220, 220, 0.9);
+    border-bottom: none;
+    border-radius: 5px 5px 0 0;
+}
+.ball-red {
+    background: radial-gradient(circle at 35% 30%, #ff8b8b, #d71935 65%, #800d20);
+}
+.ball-gold {
+    background: radial-gradient(circle at 35% 30%, #fff0a8, #e6ae28 65%, #94630b);
+}
+.ball-green {
+    background: radial-gradient(circle at 35% 30%, #9af0b0, #168a4a 65%, #07552b);
+}
+.ball-blue {
+    background: radial-gradient(circle at 35% 30%, #9bdcff, #2586ce 65%, #124a85);
+}
+.christmas-ball:nth-child(1) {
+    top: 12%;
+    left: 12%;
+}
+.christmas-ball:nth-child(2) {
+    top: 23%;
+    right: 17%;
+}
+.christmas-ball:nth-child(3) {
+    top: 48%;
+    left: 8%;
+}
+.christmas-ball:nth-child(4) {
+    top: 62%;
+    right: 10%;
+}
+.christmas-ball:nth-child(5) {
+    top: 78%;
+    left: 30%;
+}
+.christmas-ball:nth-child(6) {
+    top: 38%;
+    right: 40%;
+}
+.ball-small {
+    width: 17px;
+    height: 17px;
+}
+.ball-small::before {
+    width: 4px;
+    height: 4px;
+    top: 3px;
+    left: 4px;
+}
+.ball-small::after {
+    left: 5px;
+    width: 5px;
+}
 @media(max-width:1024px){
     .show-discount-container{
         flex-direction: column;
