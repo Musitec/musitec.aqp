@@ -23,10 +23,35 @@ function ShowProduct({product,onProductClick}){
             setFade(true)
         }, 150);
     }
+    const discountChristmas=product.message==="merry christmas"
     return(
         <div className="other-product-viewer" onMouseLeave={()=>changeImage(0)} onClick={()=>onProductClick(product._id)}>
             <div className="other-product-img">
                 <img className={`other-product-image ${fade ? "show" : "hide"}`} src={image} alt={product.name}/>
+                {discountChristmas&&(
+                    <div className="christmas-ornaments">
+                        <div className="ornament ornament-1">
+                            <span className="ornament-string"></span>
+                            <span className="christmas-ball ball-red"></span>
+                        </div>
+                        <div className="ornament ornament-2">
+                            <span className="ornament-string"></span>
+                            <span className="christmas-ball ball-gold"></span>
+                        </div>
+                        <div className="ornament ornament-3">
+                            <span className="ornament-string"></span>
+                            <span className="christmas-ball ball-green"></span>
+                        </div>
+                        <div className="ornament ornament-4">
+                            <span className="ornament-string"></span>
+                            <span className="christmas-ball ball-blue"></span>
+                        </div>
+                        <div className="ornament ornament-5">
+                            <span className="ornament-string"></span>
+                            <span className="christmas-ball ball-red"></span>
+                        </div>
+                    </div>
+                )}
                 {product.discount>0&&<p className="other-product-discount">Dsto: {product.discount}%</p>}
                 {product.stock>0&&product.stock<10&&<p className="other-product-stock">Solo quedan {product.stock}</p>}
                 {product.stock===0&&<p className="other-product-empty">Agotado</p>}
