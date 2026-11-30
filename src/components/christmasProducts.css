@@ -228,7 +228,21 @@
     letter-spacing: 5px;
     pointer-events: none;
 }
+.christmas-progress {
+    width: 100%;
+    height: 6px;
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+}
 
+.christmas-progress-fill {
+    height: 100%;
+    background: #c62828;
+    border-radius: 10px;
+    transition: width 0.1s linear;
+}
 @media (max-width: 1024px){
     .christmas-product{
         height: 200px;

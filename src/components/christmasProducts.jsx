@@ -132,16 +132,17 @@ function ShowProduct({product, onClickProduct}){
 }
 function ShowChristmasProducts({products, loading, error, onClickProduct}) {
     const carouselRef = useRef(null)
+    const [scrollProgress, setScrollProgress] = useState(0)
     const [canScrollLeft, setCanScrollLeft] = useState(false)
     const [canScrollRight, setCanScrollRight] = useState(false)
     const updateControls = () => {
         const carousel = carouselRef.current
         if (!carousel) return
+        const maxScroll = carousel.scrollWidth - carousel.clientWidth
         setCanScrollLeft(carousel.scrollLeft > 1)
-        setCanScrollRight(
-            carousel.scrollLeft + carousel.clientWidth <
-            carousel.scrollWidth - 1
-        )
+        setCanScrollRight(carousel.scrollLeft + carousel.clientWidth < carousel.scrollWidth - 1)
+        const progress = maxScroll > 0 ? (carousel.scrollLeft / maxScroll) * 100 : 100
+        setScrollProgress(progress)
     }
     useEffect(() => {
         const carousel = carouselRef.current
@@ -235,7 +236,9 @@ function ShowChristmasProducts({products, loading, error, onClickProduct}) {
                     />
                 ))}
             </div>
-
+            <div className="christmas-progress">
+                <div className="christmas-progress-fill" style={{ width: `${scrollProgress}%` }}></div>
+            </div>
         </div>
     )
 }
