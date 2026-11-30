@@ -38,7 +38,7 @@ function ShowProduct({product, onClickProduct}){
                 <div className="christmas-image-cont">
                     <img className="christmas-image" src={image} alt={product.name}/>
                     <p className="christmas-discount">Dsto: 5%</p>
-                    <p>Solo quedan 10</p>
+                    <p className="christmas-low-stock">Solo quedan 10</p>
                 </div>
                 <div>
                     {images.map((imgs,bub)=>{
