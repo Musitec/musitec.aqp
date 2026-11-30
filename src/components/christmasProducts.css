@@ -220,10 +220,10 @@
         height: 100px;
     }
     .christmas-discount{
-        font-size: 4px;
+        font-size: 6px;
         padding: 3px 100px;
         top: 10px;
-        left: -70px;
+        left: -100px;
     }
     .christmas-not-stock{
         font-size: 8px;
