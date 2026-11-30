@@ -1,6 +1,13 @@
-.christmas-products-container{
+.christmas-products-container {
     display: flex;
     gap: 10px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
 }
 .christmas-product{
     width: 50%;
