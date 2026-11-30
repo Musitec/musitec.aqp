@@ -130,24 +130,41 @@ function ShowProduct({product, onClickProduct}){
         </div>
     )
 }
-function ShowChristmasProducts({products, loading, error, onClickProduct}){
-    if(loading){
-        return(
-            <ShowError error={"Cargando.."}/>
-        )
+function ShowChristmasProducts({products, loading, error, onClickProduct}) {
+    const carouselRef = useRef(null)
+    const scrollLeft = () => {
+        if (!carouselRef.current) return
+        carouselRef.current.scrollBy({left: -carouselRef.current.clientWidth / 2, behavior: "smooth"})
     }
-    if(error){
-        return(
-            <ShowError error={error}/>
-        )
+    const scrollRight = () => {
+        if (!carouselRef.current) return
+        carouselRef.current.scrollBy({left: carouselRef.current.clientWidth / 2, behavior: "smooth"})
     }
-    return(
-        <div className="christmas-products-container">
-            {products.map((product)=>{
-                return(
-                    <ShowProduct key={product._id} product={product} onClickProduct={onClickProduct}/>
-                )
-            })}
+    if (loading) {
+        return <ShowError error={"Cargando.."}/>
+    }
+    if (error) {
+        return <ShowError error={error}/>
+    }
+    return (
+        <div className="christmas-carousel">
+            <div className="christmas-controls">
+                <button onClick={scrollLeft} aria-label="Productos anteriores">
+                    <i className="bi bi-chevron-left"></i>
+                </button>
+                <button onClick={scrollRight} aria-label="Productos siguientes">
+                    <i className="bi bi-chevron-right"></i>
+                </button>
+            </div>
+            <div className="christmas-products-container" ref={carouselRef}>
+                {products.map((product) => (
+                    <ShowProduct
+                        key={product._id}
+                        product={product}
+                        onClickProduct={onClickProduct}
+                    />
+                ))}
+            </div>
         </div>
     )
 }
