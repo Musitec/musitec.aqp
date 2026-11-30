@@ -72,19 +72,19 @@ function ShowProduct({product, onClickProduct}){
     }
     const discount = product.discount
     return(
-        <div 
-            className="christmas-product"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-            onMouseLeave={()=>changeImage(0)}
-            onClick={()=>{
-                if(!swiping){
-                    onClickProduct(product._id)
-                }
-                setSwiping(false)
-            }}
-        >
-            <div className="christmas-image-container">
+        <div className="christmas-product">
+            <div 
+                className="christmas-image-container"
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
+                onMouseLeave={()=>changeImage(0)}
+                onClick={()=>{
+                    if(!swiping){
+                        onClickProduct(product._id)
+                    }
+                    setSwiping(false)
+                }}
+            >
                 <div className="christmas-image-cont">
                     <img className={`christmas-image ${fade ? "show" : "hide"}`} src={image} alt={product.name}/>
                     {discount>0&&(<p className="christmas-discount">Dsto: {discount}%</p>)}
