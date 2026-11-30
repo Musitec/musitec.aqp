@@ -89,7 +89,7 @@ function ProductSelected({ product, onBuyClick, isStaff, session }) {
     const discountChristmas=product.promotionLabel==="Oferta navideña"
     return (
         <div className="product-selected-container">
-            <div className="discount-heading-row">
+            <div className="product-selected-title">
                 <h2>{product.name}</h2>
                 {discountChristmas&&(
                     <SantaAnimation/>
