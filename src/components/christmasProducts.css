@@ -152,8 +152,8 @@
         border: 4px solid red;
     }
     .christmas-image-cont{
-        min-height: 180px;
-        max-height: 180px;
+        min-height: 160px;
+        max-height: 160px;
     }
     .christmas-info h2{
         font-size: 20px;
@@ -166,5 +166,31 @@
     }
     .christmas-info button{
         font-size: 16px;
+    }
+}
+@media (max-width: 780px){
+    .christmas-product{
+        height: 200px;
+    }
+    .christmas-not-stock{
+        font-size: 25px;
+        padding: 5px 20px;
+        border: 4px solid red;
+    }
+    .christmas-image-cont{
+        min-height: 160px;
+        max-height: 160px;
+    }
+    .christmas-info h2{
+        font-size: 16px;
+    }
+    .christmas-price-old{
+        font-size: 12px;
+    }
+    .christmas-price-new{
+        font-size: 20px;
+    }
+    .christmas-info button{
+        font-size: 10px;
     }
 }
