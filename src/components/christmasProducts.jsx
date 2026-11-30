@@ -59,7 +59,6 @@ function ShowProduct({product, onClickProduct}){
                     {product.discount>0&&<p className="product-price-old">S/{basePrice.toFixed(2)}</p>}
                     <p className="product-price-new">S/{discountAdjust(basePrice,product.discount).toFixed(2)}</p>
                 </div>
-                {product.description?.trim()&&<p>{truncateText(product.description, 30)}</p>}
                 <button onClick={()=>onClickProduct(product._id)}>Comprar</button>
             </div>
         </div>
