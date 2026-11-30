@@ -70,7 +70,7 @@ function ShowProduct({product, onClickProduct}){
         }
         setTouchStart(null)
     }
-    const discount = 15
+    const discount = product.discount
     return(
         <div className="christmas-product">
             <div 
@@ -105,6 +105,11 @@ function ShowProduct({product, onClickProduct}){
             </div>
             <div className="christmas-vertical"></div>
             <div className="christmas-info">
+                <div className="christmas-decoration">
+                    <span>✦</span>
+                    <span>✦</span>
+                    <span>✦</span>
+                </div>
                 <h2>{truncateText(product.name, 20)}</h2>
                 <div className="christmas-prices">
                     {discount>0&&<p className="christmas-price-old">S/{basePrice.toFixed(2)}</p>}
