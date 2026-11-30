@@ -87,7 +87,7 @@ function ShowProduct({product, onClickProduct}){
                 <div className="christmas-image-cont">
                     <img className={`christmas-image ${fade ? "show" : "hide"}`} src={image} alt={product.name}/>
                     {product.discount>0&&(<p className="christmas-discount">Dsto: {product.discount}%</p>)}
-                    {(totalStock>0&&totalStock<10)(<p className="christmas-low-stock">Solo quedan {totalStock}.</p>)}
+                    {totalStock > 0 && totalStock < 10 &&(<p className="christmas-low-stock">Solo quedan {totalStock}.</p>)}
                     {totalStock===0&&(<p className="christmas-not-stock">Agotado</p>)}
                 </div>
                 <div className="christmas-bubbles">
