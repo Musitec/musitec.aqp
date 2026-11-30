@@ -53,6 +53,7 @@ function ShowProduct({product, onClickProduct}){
                     })}
                 </div>
             </div>
+            <div className="christmas-vertical"></div>
             <div className="christmas-info">
                 <h2>{truncateText(product.name,20)}</h2>
                 <div className="product-prices">

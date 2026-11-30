@@ -100,7 +100,7 @@ function Home({onClickProduct,session, ischristmas}){
                         <h1>Especial navideño</h1>
                         <SantaAnimation />
                     </div>
-                    <ShowChristmasProducts products={christmasProducts} loading={christmasLoading} error={christmasError}/>
+                    <ShowChristmasProducts products={christmasProducts} loading={christmasLoading} error={christmasError} onClickProduct={productClickHome}/>
                 </>
             )}
             {(discounts.length>0 || loadingDiscount || errorDiscount!==null) && (

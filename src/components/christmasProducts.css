@@ -4,7 +4,7 @@
     border: 1px solid black;
     border-radius: 10px;
     display: flex;
-    gap: 10px;
+    gap: 0px;
     overflow: hidden;
 }
 .christmas-image-container{
@@ -104,6 +104,11 @@
     background-color: #444;
     scale: 1.05;
 }
+.christmas-vertical{
+    width: 1px;
+    height: 100%;
+    background: black;
+}
 .christmas-info{
     flex: 1;
     width: 100%;
@@ -111,5 +116,5 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 5px 10px;
+    padding: 20px 10px;
 }
