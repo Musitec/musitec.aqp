@@ -19,6 +19,12 @@ function ShowProduct({product, onClickProduct}){
     const [fade, setFade] = useState(true)
     const images=product.images
     const image=images[indexImg].url
+    const getTotalStock = (product) => {
+        if (product.variants && product.variants.length > 0) {
+            return product.variants.reduce((acc, v) => acc + v.stock, 0)
+        }
+        return product.stock ?? 0
+    }
     const totalStock = getTotalStock(product)
     const getDisplayPrice = (product) => {
         if (product.variants && product.variants.length > 0) {
