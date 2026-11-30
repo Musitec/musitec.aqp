@@ -36,7 +36,7 @@ function ShowProduct({product, onClickProduct}){
         <div className="christmas-product">
             <div className="christmas-image-container">
                 <div className="christmas-image-cont">
-                    <img className="christmas-image" src={image} alt={product.name}/>
+                    <img className={`christmas-image ${fade ? "show" : "hide"}`} src={image} alt={product.name}/>
                     <p className="christmas-discount">Dsto: 5%</p>
                     <p className="christmas-low-stock">Solo quedan 10</p>
                     <p className="christmas-not-stock">Agotado</p>
@@ -59,6 +59,7 @@ function ShowProduct({product, onClickProduct}){
                     {product.discount>0&&<p className="product-price-old">S/{basePrice.toFixed(2)}</p>}
                     <p className="product-price-new">S/{discountAdjust(basePrice,product.discount).toFixed(2)}</p>
                 </div>
+                {product.description?.trim()&&<p>{truncateText(product.description, 30)}</p>}
                 <button onClick={()=>onClickProduct(product._id)}>Comprar</button>
             </div>
         </div>

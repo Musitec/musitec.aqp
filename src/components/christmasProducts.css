@@ -31,6 +31,12 @@
     overflow: hidden;
     transition: all 0.15s ease;
 }
+.christmas-image.hide{
+    opacity: 0;
+}
+.christmas-image.show{
+    opacity: 1;
+}
 .christmas-discount{
     position: absolute;
     color: white;
