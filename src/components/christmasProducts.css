@@ -183,7 +183,7 @@
         border: 4px solid red;
     }
     .christmas-decoration{
-        font-size: 8px;
+        font-size: 12px;
     }
     .christmas-image-cont{
         min-height: 160px;
@@ -200,7 +200,7 @@
         font-size: 19px;
     }
     .christmas-price-new{
-        font-size: 25px;
+        font-size: 22px;
     }
     .christmas-info button{
         font-size: 16px;
@@ -245,10 +245,10 @@
         font-size: 12px;
     }
     .christmas-price-new{
-        font-size: 16px;
+        font-size: 14px;
     }
     .christmas-info button{
-        font-size: 10px;
+        font-size: 8px;
     }
 }
 
