@@ -19,6 +19,7 @@ function ShowProduct({product, onClickProduct}){
     const [fade, setFade] = useState(true)
     const images=product.images
     const image=images[indexImg].url
+    const totalStock = getTotalStock(product)
     const getDisplayPrice = (product) => {
         if (product.variants && product.variants.length > 0) {
             return Math.min(...product.variants.map(v => v.price))
@@ -79,9 +80,9 @@ function ShowProduct({product, onClickProduct}){
             <div className="christmas-image-container">
                 <div className="christmas-image-cont">
                     <img className={`christmas-image ${fade ? "show" : "hide"}`} src={image} alt={product.name}/>
-                    <p className="christmas-discount">Dsto: 5%</p>
-                    <p className="christmas-low-stock">Solo quedan 10</p>
-                    <p className="christmas-not-stock">Agotado</p>
+                    {product.discount>0&&(<p className="christmas-discount">Dsto: {product.discount}%</p>)}
+                    {(totalStock>0&&totalStock<10)(<p className="christmas-low-stock">Solo quedan {totalStock}.</p>)}
+                    {totalStock===0&&(<p className="christmas-not-stock">Agotado</p>)}
                 </div>
                 <div className="christmas-bubbles">
                     {images.map((imgs,bub)=>{
