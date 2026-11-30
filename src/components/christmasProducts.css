@@ -223,11 +223,11 @@
         font-size: 6px;
         padding: 3px 50px;
         top: 10px;
-        left: -70px;
+        left: -40px;
     }
     .christmas-not-stock{
         font-size: 8px;
-        padding: 3px 6px;
+        padding: 3px 4px;
         border: 2px solid red;
     }
     .christmas-image-cont{
