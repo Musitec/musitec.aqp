@@ -1,3 +1,7 @@
+.christmas-products-container{
+    display: flex;
+    gap: 10px;
+}
 .christmas-product{
     width: 50%;
     height: 250px;

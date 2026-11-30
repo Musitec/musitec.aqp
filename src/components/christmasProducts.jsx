@@ -142,7 +142,7 @@ function ShowChristmasProducts({products, loading, error, onClickProduct}){
         )
     }
     return(
-        <div>
+        <div className="christmas-products-container">
             {products.map((product)=>{
                 return(
                     <ShowProduct key={product._id} product={product} onClickProduct={onClickProduct}/>
