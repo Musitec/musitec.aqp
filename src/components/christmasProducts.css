@@ -8,15 +8,21 @@
     scroll-behavior: smooth;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
 }
-.christmas-product{
-    width: 50%;
+.christmas-products-container::-webkit-scrollbar {
+    display: none;
+}
+.christmas-product {
+    flex: 0 0 calc(50% - 5px);
+    min-width: 0;
     height: 250px;
     border: 1px solid black;
     border-radius: 10px;
     display: flex;
-    gap: 0px;
+    gap: 0;
     overflow: hidden;
+    scroll-snap-align: start;
 }
 .christmas-image-container{
     flex: 1;
