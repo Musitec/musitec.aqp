@@ -68,7 +68,7 @@ function ShowPopular({product,onClickProduct}){
         return product.stock ?? 0
     }
     const totalStock = getTotalStock(product)
-    const discountChristmas=product.message==="merry christmas"
+    const discountChristmas=product.promotionLabel==="Oferta navideña"
     return(
         <div 
             className="product-container"

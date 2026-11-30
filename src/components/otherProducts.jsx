@@ -23,7 +23,7 @@ function ShowProduct({product,onProductClick}){
             setFade(true)
         }, 150);
     }
-    const discountChristmas=product.message==="merry christmas"
+    const discountChristmas=product.promotionLabel==="Oferta navideña"
     return(
         <div className="other-product-viewer" onMouseLeave={()=>changeImage(0)} onClick={()=>onProductClick(product._id)}>
             <div className="other-product-img">

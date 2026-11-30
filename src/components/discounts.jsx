@@ -158,7 +158,7 @@ function ShowDiscount({product,onClickProduct,progress,onHover,transitioning}){
             setFade(true)
         }, 150)
     }
-    const discountChristmas=product.message==="merry christmas"
+    const discountChristmas=product.promotionLabel==="Oferta navideña"
     return(
         <div 
             className={`scroll-container ${transitioning ? "fade-out" : "fade-in"}`}

@@ -86,7 +86,7 @@ function ProductSelected({ product, onBuyClick, isStaff, session }) {
         }, 1000)
         return () => clearInterval(timer)
     }, [product.discount])
-    const discountChristmas=product.message==="merry christmas"
+    const discountChristmas=product.promotionLabel==="Oferta navideña"
     return (
         <div className="product-selected-container">
             <div className="discount-heading-row">
