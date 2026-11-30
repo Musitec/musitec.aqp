@@ -145,11 +145,11 @@
 @media (max-width: 1024px){
     .christmas-product{
         height: 200px;
-
     }
     .christmas-not-stock{
-        font-size: 30px;
+        font-size: 25px;
         padding: 5px 20px;
+        border: 4px solid red;
     }
     .christmas-image-cont{
         min-height: 180px;
@@ -160,12 +160,9 @@
     }
     .christmas-price-old{
         font-size: 19px;
-        color: red;
-        text-decoration: line-through;
     }
     .christmas-price-new{
         font-size: 25px;
-        color: rgb(0,40,120);
     }
     .christmas-info button{
         font-size: 16px;
