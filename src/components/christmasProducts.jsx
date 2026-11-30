@@ -15,6 +15,13 @@ function ShowProduct({product, onClickProduct}){
     const [fade, setFade] = useState(true)
     const images=product.images
     const image=images[indexImg].url
+    const getDisplayPrice = (product) => {
+        if (product.variants && product.variants.length > 0) {
+            return Math.min(...product.variants.map(v => v.price))
+        }
+        return product.price ?? 0
+    }
+    const basePrice = getDisplayPrice(product)
     const changeImage = (ind) => {
         if (ind === indexImg) return
         setFade(false);
