@@ -110,7 +110,7 @@ function ShowProduct({product, onClickProduct}){
                     <span>✦</span>
                     <span>✦</span>
                 </div>
-                <h2>{truncateText(product.name, 20)}</h2>
+                <h2>{truncateText(product.name, 15)}</h2>
                 <div className="christmas-prices">
                     {discount>0&&<p className="christmas-price-old">S/{basePrice.toFixed(2)}</p>}
                     <p className="christmas-price-new">S/{discountAdjust(basePrice, discount).toFixed(2)}</p>
