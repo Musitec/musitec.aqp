@@ -1,4 +1,5 @@
 import { useState } from "react"
+import ShowError from "./error"
 const discountAdjust=(price,discount)=>{
     const Dis=price*discount/100
     return price-Dis
