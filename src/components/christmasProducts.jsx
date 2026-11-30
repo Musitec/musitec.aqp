@@ -12,8 +12,17 @@ const truncateText=(text,characters)=>{
 }
 function ShowProduct({product, onClickProduct}){
     const [indexImg, setIndexImg] = useState(0)
+    const [fade, setFade] = useState(true)
     const images=product.images
-    const image=images[index].url
+    const image=images[indexImg].url
+    const changeImage = (ind) => {
+        if (ind === indexImg) return
+        setFade(false);
+        setTimeout(() => {
+            setIndexImg(ind)
+            setFade(true)
+        }, 150)
+    }
     return(
         <div>
             <div>
@@ -28,7 +37,7 @@ function ShowProduct({product, onClickProduct}){
                             <div key={imgs.url}
                                 onClick={()=>changeImage(bub)}
                                 onMouseEnter={()=>changeImage(bub)}
-                                className={`christmas-bubble ${(bub===index)?"active":""}`}>
+                                className={`christmas-bubble ${(bub===indexImg)?"active":""}`}>
                             </div>
                         )
                     })}
