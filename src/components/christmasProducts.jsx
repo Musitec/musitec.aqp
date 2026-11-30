@@ -34,9 +34,9 @@ function ShowProduct({product, onClickProduct}){
     }
     return(
         <div className="christmas-product">
-            <div>
-                <div>
-                    <img src={image} alt={product.name}/>
+            <div className="christmas-image-container">
+                <div className="christmas-image-cont">
+                    <img className="christmas-image" src={image} alt={product.name}/>
                     <p>Dsto: 5%</p>
                     <p>Solo quedan 10</p>
                 </div>
