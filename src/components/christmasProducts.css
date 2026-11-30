@@ -229,6 +229,18 @@
     .christmas-bubbles{
         height: 6px;
     }
+    .christmas-info{
+        padding: 8px 4px;
+    }
+    .christmas-info h2{
+        font-size: 12px;
+    }
+    .christmas-price-old{
+        font-size: 6px;
+    }
+    .christmas-price-new{
+        font-size: 10px;
+    }
     .christmas-info button{
         padding: 5px 6px;
     }
