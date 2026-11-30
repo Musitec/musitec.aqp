@@ -39,6 +39,7 @@ function ShowProduct({product, onClickProduct}){
                     <img className="christmas-image" src={image} alt={product.name}/>
                     <p className="christmas-discount">Dsto: 5%</p>
                     <p className="christmas-low-stock">Solo quedan 10</p>
+                    <p className="christmas-not-stock">Agotado</p>
                 </div>
                 <div>
                     {images.map((imgs,bub)=>{
@@ -52,7 +53,7 @@ function ShowProduct({product, onClickProduct}){
                     })}
                 </div>
             </div>
-            <div>
+            <div className="christmas-info">
                 <h2>{truncateText(product.name,20)}</h2>
                 <div className="product-prices">
                     {product.discount>0&&<p className="product-price-old">S/{basePrice.toFixed(2)}</p>}
