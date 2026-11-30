@@ -25,7 +25,7 @@ function ShowProduct({product, onClickProduct}){
         }
         return product.stock ?? 0
     }
-    const totalStock = 0 //getTotalStock(product)
+    const totalStock = 5 //getTotalStock(product)
     const getDisplayPrice = (product) => {
         if (product.variants && product.variants.length > 0) {
             return Math.min(...product.variants.map(v => v.price))
@@ -105,7 +105,7 @@ function ShowProduct({product, onClickProduct}){
             </div>
             <div className="christmas-vertical"></div>
             <div className="christmas-info">
-                <h2>{truncateText(product.name,20)}</h2>
+                <h2>{truncateText(product.name, 20)}</h2>
                 <div className="christmas-prices">
                     {discount>0&&<p className="christmas-price-old">S/{basePrice.toFixed(2)}</p>}
                     <p className="christmas-price-new">S/{discountAdjust(basePrice, discount).toFixed(2)}</p>
