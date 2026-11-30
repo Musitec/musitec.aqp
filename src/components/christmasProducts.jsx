@@ -1,5 +1,7 @@
 import { useState } from "react"
 import ShowError from "./error"
+import "./christmasProducts.css"
+
 const discountAdjust=(price,discount)=>{
     const Dis=price*discount/100
     return price-Dis
@@ -31,7 +33,7 @@ function ShowProduct({product, onClickProduct}){
         }, 150)
     }
     return(
-        <div>
+        <div className="christmas-product">
             <div>
                 <div>
                     <img src={image} alt={product.name}/>
@@ -52,7 +54,7 @@ function ShowProduct({product, onClickProduct}){
             </div>
             <div>
                 <h2>{truncateText(product.name,20)}</h2>
-                <div>
+                <div className="product-prices">
                     {product.discount>0&&<p className="product-price-old">S/{basePrice.toFixed(2)}</p>}
                     <p className="product-price-new">S/{discountAdjust(basePrice,product.discount).toFixed(2)}</p>
                 </div>

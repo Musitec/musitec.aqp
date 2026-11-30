@@ -1,0 +1,8 @@
+.christmas-product{
+    width: 50%;
+    height: 200px;
+    border: 2px solid black;
+    border-radius: 10px;
+    padding: 5px 10px;
+    display: flex;
+}
