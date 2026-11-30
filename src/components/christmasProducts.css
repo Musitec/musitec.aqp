@@ -118,6 +118,11 @@
     justify-content: space-between;
     padding: 20px 10px;
 }
+.christmas-prices{
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
 .christmas-price-old{
     font-size: 22px;
     color: red;
@@ -195,6 +200,9 @@
     }
     .christmas-info h2{
         font-size: 16px;
+    }
+    .christmas-prices{
+        gap: 4px;
     }
     .christmas-price-old{
         font-size: 12px;
