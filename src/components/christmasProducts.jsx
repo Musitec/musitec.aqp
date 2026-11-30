@@ -1,0 +1,68 @@
+import { useState } from "react"
+const discountAdjust=(price,discount)=>{
+    const Dis=price*discount/100
+    return price-Dis
+}
+const truncateText=(text,characters)=>{
+    if(!text){
+        return "";
+    }
+    return text.length>characters?text.slice(0,characters)+"...":text;
+}
+function ShowProduct({product, onClickProduct}){
+    const [indexImg, setIndexImg] = useState(0)
+    const images=product.images
+    const image=images[index].url
+    return(
+        <div>
+            <div>
+                <div>
+                    <img src={image} alt={product.name}/>
+                    <p>Dsto: 5%</p>
+                    <p>Solo quedan 10</p>
+                </div>
+                <div>
+                    {images.map((imgs,bub)=>{
+                        return(
+                            <div key={imgs.url}
+                                onClick={()=>changeImage(bub)}
+                                onMouseEnter={()=>changeImage(bub)}
+                                className={`christmas-bubble ${(bub===index)?"active":""}`}>
+                            </div>
+                        )
+                    })}
+                </div>
+            </div>
+            <div>
+                <h2>{truncateText(product.name,20)}</h2>
+                <div>
+                    {product.discount>0&&<p className="product-price-old">S/{basePrice.toFixed(2)}</p>}
+                    <p className="product-price-new">S/{discountAdjust(basePrice,product.discount).toFixed(2)}</p>
+                </div>
+                <button onClick={onClickProduct(product._id)}>Comprar</button>
+            </div>
+        </div>
+    )
+}
+function ShowChristmasProducts({products, loading, error, onClickProduct}){
+    if(loading){
+        return(
+            <ShowError error={"Cargando.."}/>
+        )
+    }
+    if(error){
+        return(
+            <ShowError error={error}/>
+        )
+    }
+    return(
+        <div>
+            {products.map((product)=>{
+                return(
+                    <ShowProduct key={product._id} product={product} onClickProduct={onClickProduct}/>
+                )
+            })}
+        </div>
+    )
+}
+export default ShowChristmasProducts

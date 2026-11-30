@@ -6,6 +6,7 @@ import Popular from "../components/popular"
 import Proyects from "../components/proyects"
 import getErrorMessage from "../components/getError"
 import SantaAnimation from "./santaAnimation"
+import ShowChristmasProducts from "../components/christmasProducts"
 import "./home.css"
 
 function SearchBar({ value, onSearch }) {
@@ -38,6 +39,9 @@ function Home({onClickProduct,session, ischristmas}){
     const [popular,setPopular]=useState([])
     const [loadingPopular,setLoadingPopular]=useState(true)
     const [errorPopular,setErrorPopular]=useState(null)
+    const [christmasProducts, setChristmasProducts]=useState([])
+    const [christmasLoading, setChristmasLoading]=useState(true)
+    const [christmasError, setChristmasError]=useState(null)
     const navigate = useNavigate()
     const productClickHome=(id)=>{
         onClickProduct(id,false)
@@ -59,16 +63,18 @@ function Home({onClickProduct,session, ischristmas}){
                 setPopular(res.data.products || [])
             } catch (error) {
                 setErrorPopular(getErrorMessage(error))
-            }finally{
+            } finally{
                 setLoadingPopular(false)
             }
         }
         const getChristmas = async()=> {
             try {
                 const res = await api.get("products/christmas")
-                console.log(res.data.products)
+                setChristmasProducts(res.data.products || [])
             } catch (error) {
-                console.log(getErrorMessage(error))
+                setChristmasError(getErrorMessage(error))
+            } finally{
+                setChristmasLoading(false)
             }
         }
         fetchData()
@@ -88,7 +94,16 @@ function Home({onClickProduct,session, ischristmas}){
         />
         <div className="container">
             <Proyects/>
-            {discounts.length>0&&(
+            {((christmasProducts.length>0 || christmasLoading || christmasError!==null) && ischristmas) && (
+                <>
+                    <div className="discount-heading-row">
+                        <h1>Especial navideño</h1>
+                        <SantaAnimation />
+                    </div>
+                    <ShowChristmasProducts products={christmasProducts} loading={christmasLoading} error={christmasError}/>
+                </>
+            )}
+            {(discounts.length>0 || loadingDiscount || errorDiscount!==null) && (
                 <>
                     {!ischristmas&&(
                         <h1>Nuestros descuentos para ti</h1>
