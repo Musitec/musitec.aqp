@@ -263,6 +263,9 @@
     }
 }
 @media (max-width: 780px){
+    .christmas-controls {
+        display: none;
+    }
     .christmas-product{
         height: 150px;
     }
