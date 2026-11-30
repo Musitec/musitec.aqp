@@ -1,4 +1,4 @@
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 import ShowError from "./error"
 import "./christmasProducts.css"
 
@@ -132,13 +132,57 @@ function ShowProduct({product, onClickProduct}){
 }
 function ShowChristmasProducts({products, loading, error, onClickProduct}) {
     const carouselRef = useRef(null)
+    const [canScrollLeft, setCanScrollLeft] = useState(false)
+    const [canScrollRight, setCanScrollRight] = useState(false)
+    const updateControls = () => {
+        const carousel = carouselRef.current
+        if (!carousel) return
+        setCanScrollLeft(carousel.scrollLeft > 1)
+        setCanScrollRight(
+            carousel.scrollLeft + carousel.clientWidth <
+            carousel.scrollWidth - 1
+        )
+    }
+    useEffect(() => {
+        const carousel = carouselRef.current
+        if (!carousel) return
+        updateControls()
+        carousel.addEventListener("scroll", updateControls)
+        window.addEventListener("resize", updateControls)
+        return () => {
+            carousel.removeEventListener("scroll", updateControls)
+            window.removeEventListener("resize", updateControls)
+        }
+    }, [products])
     const scrollLeft = () => {
-        if (!carouselRef.current) return
-        carouselRef.current.scrollBy({left: -carouselRef.current.clientWidth / 2, behavior: "smooth"})
+        const carousel = carouselRef.current
+        if (!carousel) return
+        carousel.scrollBy({
+            left: -carousel.clientWidth / 2,
+            behavior: "smooth"
+        })
     }
     const scrollRight = () => {
-        if (!carouselRef.current) return
-        carouselRef.current.scrollBy({left: carouselRef.current.clientWidth / 2, behavior: "smooth"})
+        const carousel = carouselRef.current
+        if (!carousel) return
+        carousel.scrollBy({
+            left: carousel.clientWidth / 2,
+            behavior: "smooth"
+        })
+    }
+    const scrollStart = () => {
+        carouselRef.current?.scrollTo({
+            left: 0,
+            behavior: "smooth"
+        })
+    }
+    const scrollEnd = () => {
+        const carousel = carouselRef.current
+        if (!carousel) return
+        carousel.scrollTo({
+            left: carousel.scrollWidth,
+            behavior: "smooth"
+        })
     }
     if (loading) {
         return <ShowError error={"Cargando.."}/>
@@ -149,11 +193,37 @@ function ShowChristmasProducts({products, loading, error, onClickProduct}) {
     return (
         <div className="christmas-carousel">
             <div className="christmas-controls">
-                <button onClick={scrollLeft} aria-label="Productos anteriores">
+                <button
+                    onClick={scrollStart}
+                    disabled={!canScrollLeft}
+                    aria-label="Ir al principio"
+                    title="Ir al principio"
+                >
+                    <i className="bi bi-chevron-bar-left"></i>
+                </button>
+                <button
+                    onClick={scrollLeft}
+                    disabled={!canScrollLeft}
+                    aria-label="Productos anteriores"
+                    title="Anterior"
+                >
                     <i className="bi bi-chevron-left"></i>
                 </button>
-                <button onClick={scrollRight} aria-label="Productos siguientes">
+                <button
+                    onClick={scrollRight}
+                    disabled={!canScrollRight}
+                    aria-label="Productos siguientes"
+                    title="Siguiente"
+                >
                     <i className="bi bi-chevron-right"></i>
+                </button>
+                <button
+                    onClick={scrollEnd}
+                    disabled={!canScrollRight}
+                    aria-label="Ir al final"
+                    title="Ir al final"
+                >
+                    <i className="bi bi-chevron-bar-right"></i>
                 </button>
             </div>
             <div className="christmas-products-container" ref={carouselRef}>
@@ -165,6 +235,7 @@ function ShowChristmasProducts({products, loading, error, onClickProduct}) {
                     />
                 ))}
             </div>
+
         </div>
     )
 }

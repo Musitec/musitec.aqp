@@ -38,6 +38,17 @@
     -webkit-overflow-scrolling: touch;
     touch-action: pan-x pan-y;
 }
+.christmas-controls button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+    background: #777;
+    border-color: #999;
+}
+.christmas-controls button:disabled:hover {
+    background: #777;
+    transform: none;
+}
 .christmas-products-container::-webkit-scrollbar {
     display: none;
 }
