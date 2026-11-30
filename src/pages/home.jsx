@@ -63,8 +63,17 @@ function Home({onClickProduct,session, ischristmas}){
                 setLoadingPopular(false)
             }
         }
+        const getChristmas = async()=> {
+            try {
+                const res = await api.get("products/christmas")
+                console.log(res.data.products)
+            } catch (error) {
+                console.log(getErrorMessage(error))
+            }
+        }
         fetchData()
         getTop()
+        getChristmas()
     },[])
     return(
         <>
@@ -79,21 +88,25 @@ function Home({onClickProduct,session, ischristmas}){
         />
         <div className="container">
             <Proyects/>
-            {!ischristmas&&(
-                <h1>Nuestros descuentos para ti</h1>
+            {discounts.length>0&&(
+                <>
+                    {!ischristmas&&(
+                        <h1>Nuestros descuentos para ti</h1>
+                    )}
+                    {ischristmas&&(
+                        <div className="discount-heading-row">
+                            <h1>Descuento navideño</h1>
+                            <SantaAnimation />
+                        </div>
+                    )}
+                    {session===false&&
+                        <p className="discount-message-home">Solo valido para usuarios registrados.</p>
+                    }
+                    <div className="discount">
+                        <Discounts loading={loadingDiscount} error={errorDiscount} products={discounts} onClickProduct={productClickHome} session={session}/>
+                    </div>
+                </>  
             )}
-            {ischristmas&&(
-                <div className="discount-heading-row">
-                    <h1>Descuento navideño</h1>
-                    <SantaAnimation />
-                </div>
-            )}
-            {session===false&&
-                <p className="discount-message-home">Solo valido para usuarios registrados.</p>
-            }
-            <div className="discount">
-                <Discounts loading={loadingDiscount} error={errorDiscount} products={discounts} onClickProduct={productClickHome} session={session}/>
-            </div>
             <div className="popular">
                 <h1>Productos top</h1>
                 <Popular loading={loadingPopular} error={errorPopular} products={popular} onClickProduct={productClickHome}/>
