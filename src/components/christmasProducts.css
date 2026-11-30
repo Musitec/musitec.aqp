@@ -170,7 +170,13 @@
 }
 @media (max-width: 780px){
     .christmas-product{
-        height: 200px;
+        height: 180px;
+    }
+    .christmas-discount{
+        font-size: 16px;
+        padding: 5px 50px;
+        top: 20px;
+        left: -45px;
     }
     .christmas-not-stock{
         font-size: 25px;
@@ -178,8 +184,15 @@
         border: 4px solid red;
     }
     .christmas-image-cont{
-        min-height: 160px;
-        max-height: 160px;
+        min-height: 150px;
+        max-height: 150px;
+    }
+    .christmas-bubbles{
+        gap: 3px;
+        height: 5px;
+    }
+    .christmas-bubble{
+        width: 5px;
     }
     .christmas-info h2{
         font-size: 16px;
