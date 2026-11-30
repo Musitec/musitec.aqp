@@ -25,7 +25,7 @@ function ShowProduct({product, onClickProduct}){
         }
         return product.stock ?? 0
     }
-    const totalStock = getTotalStock(product)
+    const totalStock = 0 //getTotalStock(product)
     const getDisplayPrice = (product) => {
         if (product.variants && product.variants.length > 0) {
             return Math.min(...product.variants.map(v => v.price))
@@ -70,6 +70,7 @@ function ShowProduct({product, onClickProduct}){
         }
         setTouchStart(null)
     }
+    const discount = 15
     return(
         <div 
             className="christmas-product"
@@ -86,7 +87,7 @@ function ShowProduct({product, onClickProduct}){
             <div className="christmas-image-container">
                 <div className="christmas-image-cont">
                     <img className={`christmas-image ${fade ? "show" : "hide"}`} src={image} alt={product.name}/>
-                    {product.discount>0&&(<p className="christmas-discount">Dsto: {product.discount}%</p>)}
+                    {discount>0&&(<p className="christmas-discount">Dsto: {discount}%</p>)}
                     {totalStock > 0 && totalStock < 10 &&(<p className="christmas-low-stock">Solo quedan {totalStock}.</p>)}
                     {totalStock===0&&(<p className="christmas-not-stock">Agotado</p>)}
                 </div>
@@ -106,8 +107,8 @@ function ShowProduct({product, onClickProduct}){
             <div className="christmas-info">
                 <h2>{truncateText(product.name,20)}</h2>
                 <div className="product-prices">
-                    {product.discount>0&&<p className="product-price-old">S/{basePrice.toFixed(2)}</p>}
-                    <p className="product-price-new">S/{discountAdjust(basePrice,product.discount).toFixed(2)}</p>
+                    {discount>0&&<p className="product-price-old">S/{basePrice.toFixed(2)}</p>}
+                    <p className="product-price-new">S/{discountAdjust(basePrice, discount).toFixed(2)}</p>
                 </div>
                 <button onClick={()=>{
                     if(!swiping){
