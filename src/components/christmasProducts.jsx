@@ -14,6 +14,8 @@ const truncateText=(text,characters)=>{
 }
 function ShowProduct({product, onClickProduct}){
     const [indexImg, setIndexImg] = useState(0)
+    const [touchStart, setTouchStart] = useState(null)
+    const [swiping,setSwiping] = useState(false)
     const [fade, setFade] = useState(true)
     const images=product.images
     const image=images[indexImg].url
@@ -32,8 +34,48 @@ function ShowProduct({product, onClickProduct}){
             setFade(true)
         }, 150)
     }
+    const handleTouchStart = (e) => {
+        setTouchStart(e.touches[0].clientX)
+    }
+    const handleTouchEnd = (e) => {
+        if (touchStart === null) return
+        const touchEnd = e.changedTouches[0].clientX
+        const distance = touchStart - touchEnd
+        if (Math.abs(distance) >= 50) {
+            setSwiping(true)
+        }
+        if (Math.abs(distance) < 50) {
+            setTouchStart(null)
+            return
+        }
+        if (distance > 0) {
+            changeImage(
+                index === images.length - 1 
+                ? 0 
+                : index + 1
+            )
+        } else {
+            changeImage(
+                index === 0 
+                ? images.length - 1 
+                : index - 1
+            )
+        }
+        setTouchStart(null)
+    }
     return(
-        <div className="christmas-product">
+        <div 
+            className="christmas-product"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            onMouseLeave={()=>changeImage(0)}
+            onClick={()=>{
+                if(!swiping){
+                    onClickProduct(product._id)
+                }
+                setSwiping(false)
+            }}
+        >
             <div className="christmas-image-container">
                 <div className="christmas-image-cont">
                     <img className={`christmas-image ${fade ? "show" : "hide"}`} src={image} alt={product.name}/>
@@ -60,7 +102,14 @@ function ShowProduct({product, onClickProduct}){
                     {product.discount>0&&<p className="product-price-old">S/{basePrice.toFixed(2)}</p>}
                     <p className="product-price-new">S/{discountAdjust(basePrice,product.discount).toFixed(2)}</p>
                 </div>
-                <button onClick={()=>onClickProduct(product._id)}>Comprar</button>
+                <button onClick={()=>{
+                    if(!swiping){
+                        onClickProduct(product._id)
+                    }
+                    setSwiping(false)
+                }}>
+                    Comprar
+                </button>
             </div>
         </div>
     )
