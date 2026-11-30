@@ -37,7 +37,7 @@ function ShowProduct({product, onClickProduct}){
             <div className="christmas-image-container">
                 <div className="christmas-image-cont">
                     <img className="christmas-image" src={image} alt={product.name}/>
-                    <p>Dsto: 5%</p>
+                    <p className="christmas-discount">Dsto: 5%</p>
                     <p>Solo quedan 10</p>
                 </div>
                 <div>

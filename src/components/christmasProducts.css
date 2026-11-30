@@ -29,3 +29,12 @@
     overflow: hidden;
     transition: all 0.15s ease;
 }
+.christmas-discount{
+    position: absolute;
+    color: white;
+    background: red;
+    font-size: 20px;
+    padding: 5px 50px;
+    transform: rotate(-45deg);
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.7);
+}
