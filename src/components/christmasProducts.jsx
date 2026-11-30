@@ -41,7 +41,7 @@ function ShowProduct({product, onClickProduct}){
                     <p className="christmas-low-stock">Solo quedan 10</p>
                     <p className="christmas-not-stock">Agotado</p>
                 </div>
-                <div>
+                <div className="christmas-bubbles">
                     {images.map((imgs,bub)=>{
                         return(
                             <div key={imgs.url}

@@ -5,6 +5,7 @@
     border-radius: 10px;
     display: flex;
     gap: 10px;
+    overflow: hidden;
 }
 .christmas-image-container{
     flex: 1;
@@ -22,6 +23,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
 }
 .christmas-image{
     max-width: 100%;
@@ -77,6 +79,24 @@
     background-image: radial-gradient(rgba(255, 0, 0, 0.2) 1px, transparent 1px);
     background-size: 3px 3px;
     opacity: 0.9;
+}
+.christmas-bubbles{
+    display: flex;
+    gap: 5px;
+    width: 100px;
+    height: 10px;
+    justify-content: center;
+}
+.christmas-bubble{
+    width: 10px;
+    height: 100%;
+    border-radius: 50%;
+    background: #888;
+    transition: all 0.15s ease;
+}
+.christmas-bubble.active{
+    background-color: #444;
+    scale: 1.05;
 }
 .christmas-info{
     flex: 1;
