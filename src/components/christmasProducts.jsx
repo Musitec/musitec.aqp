@@ -70,7 +70,7 @@ function ShowProduct({product, onClickProduct}){
         }
         setTouchStart(null)
     }
-    const discount = product.discount
+    const discount = 15
     return(
         <div className="christmas-product">
             <div 
