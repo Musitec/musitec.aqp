@@ -212,8 +212,8 @@
         height: 100px;
     }
     .christmas-discount{
-        font-size: 12px;
-        padding: 5px 70px;
+        font-size: 8px;
+        padding: 3px 70px;
         top: 10px;
         left: -70px;
     }
@@ -236,7 +236,7 @@
         font-size: 12px;
     }
     .christmas-price-old{
-        font-size: 6px;
+        font-size: 8px;
     }
     .christmas-price-new{
         font-size: 10px;
