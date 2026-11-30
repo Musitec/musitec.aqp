@@ -45,7 +45,7 @@
     padding: 5px 50px;
     transform: rotate(-45deg);
     box-shadow: 0 2px 2px rgba(0, 0, 0, 0.7);
-    top: 15px;
+    top: 20px;
     left: -45px;
 }
 .christmas-low-stock{
@@ -118,6 +118,15 @@
     justify-content: space-between;
     padding: 20px 10px;
 }
+.christmas-price-old{
+    font-size: 22px;
+    color: red;
+    text-decoration: line-through;
+}
+.christmas-price-new{
+    font-size: 30px;
+    color: rgb(0,40,120);
+}
 .christmas-info button{
     background: none;
     font-size: 20px;
@@ -131,4 +140,34 @@
 .christmas-info button:hover{
     color: white;
     background: red;
+}
+
+@media (max-width: 1024px){
+    .christmas-product{
+        height: 200px;
+
+    }
+    .christmas-not-stock{
+        font-size: 30px;
+        padding: 5px 20px;
+    }
+    .christmas-image-cont{
+        min-height: 180px;
+        max-height: 180px;
+    }
+    .christmas-info h2{
+        font-size: 20px;
+    }
+    .christmas-price-old{
+        font-size: 19px;
+        color: red;
+        text-decoration: line-through;
+    }
+    .christmas-price-new{
+        font-size: 25px;
+        color: rgb(0,40,120);
+    }
+    .christmas-info button{
+        font-size: 16px;
+    }
 }
