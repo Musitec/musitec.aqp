@@ -57,15 +57,15 @@ function ShowProduct({product, onClickProduct}){
         }
         if (distance > 0) {
             changeImage(
-                index === images.length - 1 
+                indexImg === images.length - 1 
                 ? 0 
-                : index + 1
+                : indexImg + 1
             )
         } else {
             changeImage(
-                index === 0 
+                indexImg === 0 
                 ? images.length - 1 
-                : index - 1
+                : indexImg - 1
             )
         }
         setTouchStart(null)
@@ -105,6 +105,11 @@ function ShowProduct({product, onClickProduct}){
             </div>
             <div className="christmas-vertical"></div>
             <div className="christmas-info">
+                <div className="christmas-decoration">
+                    <span>✦</span>
+                    <span>Especial navideño</span>
+                    <span>✦</span>
+                </div>
                 <h2>{truncateText(product.name, 20)}</h2>
                 <div className="christmas-prices">
                     {discount>0&&<p className="christmas-price-old">S/{basePrice.toFixed(2)}</p>}
@@ -116,8 +121,12 @@ function ShowProduct({product, onClickProduct}){
                     }
                     setSwiping(false)
                 }}>
+                    <i class="bi bi-gift"></i>
                     Comprar
                 </button>
+                <div className="christmas-decoration-bottom">
+                    <i class="bi bi-snow"></i> ✧ <i class="bi bi-snow"></i> ✧ <i class="bi bi-snow"></i>
+                </div>
             </div>
         </div>
     )

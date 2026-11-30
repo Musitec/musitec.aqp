@@ -109,42 +109,69 @@
     height: 100%;
     background: black;
 }
-.christmas-info{
-    flex: 1;
-    width: 100%;
-    height: 100%;
+.christmas-info {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, #fffdf5, #fff1e8);
+    border-radius: 12px;
+    padding: 15px;
+    border: 1px solid #d9b66f;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 20px 10px;
 }
+.christmas-decoration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: #a51d2d;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.christmas-decoration span:first-child,
+.christmas-decoration span:last-child {
+    color: #c69b36;
+}
+.christmas-info h2 {
+    color: #174b32;
+}
+
 .christmas-prices{
     display: flex;
     align-items: baseline;
     gap: 8px;
 }
-.christmas-price-old{
+.christmas-price-old {
     font-size: 22px;
-    color: red;
+    color: #888;
     text-decoration: line-through;
 }
-.christmas-price-new{
+.christmas-price-new {
+    color: #b51f32;
     font-size: 30px;
-    color: rgb(0,40,120);
+    font-weight: bold;
 }
-.christmas-info button{
-    background: none;
-    font-size: 20px;
-    border: 2px solid red;
-    border-radius: 10px;
-    color: red;
-    cursor: pointer;
-    padding: 5px 10px;
-    transition: all 0.2s ease;
-}
-.christmas-info button:hover{
+.christmas-info button {
+    background: #a51d2d;
     color: white;
-    background: red;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.christmas-info button:hover {
+    background: #174b32;
+}
+.christmas-decoration-bottom {
+    color: #c69b36;
+    text-align: center;
+    font-size: 15px;
+    letter-spacing: 5px;
+    pointer-events: none;
 }
 
 @media (max-width: 1024px){
