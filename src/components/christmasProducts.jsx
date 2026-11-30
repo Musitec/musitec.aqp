@@ -122,7 +122,7 @@ function ShowProduct({product, onClickProduct}){
                     setSwiping(false)
                 }}>
                     <i class="bi bi-gift"></i>
-                    Comprar
+                     Comprar
                 </button>
                 <div className="christmas-decoration-bottom">
                     <i class="bi bi-snow"></i> ✧ <i class="bi bi-snow"></i> ✧ <i class="bi bi-snow"></i>

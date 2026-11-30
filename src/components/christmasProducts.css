@@ -110,6 +110,7 @@
     background: black;
 }
 .christmas-info {
+    flex: 1;
     position: relative;
     overflow: hidden;
     background: linear-gradient(160deg, #fffdf5, #fff1e8);
