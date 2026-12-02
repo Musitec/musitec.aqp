@@ -41,13 +41,15 @@ function ProductModal({product,mode,onClose,onFinish}){
         setError(null)
         try {
             if(mode==="bloqued"){
-                if(product.is_blocked){
+                if(product.is_blocked===true){
+                    console.log("Desbloquear producto")
                     await api.patch(`product-control/product/${product.id}/unblock`)
                 }else{
+                    console.log("Bloquear producto")
                     await api.patch(`product-control/product/${product.id}/block`)
                 }
             }else{
-                if(product.is_active){
+                if(product.is_active===true){
                    await api.patch(`product-control/product/${product.id}/deactivate`)
                 }else{
                     await api.patch(`product-control/product/${product.id}/activate`)

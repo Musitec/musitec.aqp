@@ -16,6 +16,7 @@ function ShowProducts({showButton, goTo, products, onEditClick, onCreateDiscount
     const [mode, setMode]=useState(null)
     const [productSelected, setProductSelected]=useState(null)
     const setBloquedProduct=(product)=>{
+        console.log(product.is_blocked)
         setProductSelected(product)
         setMode("bloqued")
         setOpenModal(true)
@@ -71,8 +72,8 @@ function ShowProducts({showButton, goTo, products, onEditClick, onCreateDiscount
                             </div>
                             <button className="agregate-stock" onClick={()=>onChangeStockClick(prod.id)}>Agregar stock</button>
                             <div className="buttons-flex-container">
-                                <button className="alert-product-button" onClick={()=>{setDeactivateProduct(prod)}}><strong>{prod.is_active?"Desactivar":"Activar"}</strong></button>
-                                <button className="alert-product-button" onClick={()=>{setBloquedProduct(prod)}}><strong>{prod.is_blocked?"Desbloquear":"Bloquear"}</strong></button>
+                                <button className="alert-product-button" onClick={()=>{setDeactivateProduct(prod)}}><strong>{prod.is_active===true?"Desactivar":"Activar"}</strong></button>
+                                <button className="alert-product-button" onClick={()=>{setBloquedProduct(prod)}}><strong>{prod.is_blocked===true?"Desbloquear":"Bloquear"}</strong></button>
                             </div>
                         </div>
                     </div>
