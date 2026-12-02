@@ -304,6 +304,7 @@ function ShowDashboardProducts(){
                 }
             })
             setProducts(res.data.products||[])
+            console.log(res.data.products)
             setMaxPages(res.data.total_pages||1)
             setMaxProducts(res.data.total||1)
         } catch (error) {
