@@ -56,21 +56,13 @@ function ShowProduct({product, onClickProduct}){
             return
         }
         if (distance > 0) {
-            changeImage(
-                indexImg === images.length - 1 
-                ? 0 
-                : indexImg + 1
-            )
+            changeImage(indexImg === images.length - 1  ? 0  : indexImg + 1)
         } else {
-            changeImage(
-                indexImg === 0 
-                ? images.length - 1 
-                : indexImg - 1
-            )
+            changeImage(indexImg === 0 ? images.length - 1 : indexImg - 1)
         }
         setTouchStart(null)
     }
-    const discount = product.discount
+    const discount = 15 //product.discount
     return(
         <div className="christmas-product">
             <div 
