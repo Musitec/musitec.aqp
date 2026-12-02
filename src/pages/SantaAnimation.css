@@ -26,7 +26,7 @@
 }
 @media (max-width: 600px) {
     .santa-animation {
-        width: 145px;
+        width: 200px;
     }
 }
 @media (prefers-reduced-motion: reduce) {
