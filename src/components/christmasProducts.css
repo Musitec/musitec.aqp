@@ -327,48 +327,10 @@
 
 @media (max-width: 600px){
     .christmas-product{
-        height: 100px;
+        flex-direction: column;
     }
-    .christmas-discount{
-        font-size: 8px;
-        padding: 3px 50px;
-        top: 5px;
-        left: -40px;
-    }
-    .christmas-low-stock{
-        font-size: 6px;
-        padding: 2px 0;
-    }
-    .christmas-not-stock{
-        font-size: 8px;
-        padding: 3px 4px;
-        border: 2px solid red;
-    }
-    .christmas-image-cont{
-        min-height: 80px;
-        max-height: 80px;
-    }
-    .christmas-bubbles{
-        height: 6px;
-    }
-    .christmas-info{
-        padding: 8px 4px;
-    }
-    .christmas-info h2{
-        font-size: 8px;
-    }
-    .christmas-price-old{
-        font-size: 8px;
-    }
-    .christmas-price-new{
-        font-size: 10px;
-    }
-    .christmas-info button{
-        font-size: 8px;
-        padding: 2px 3px;
-    }
-    .christmas-decoration-bottom{
-        font-size: 7px;
-        letter-spacing: 3px;
+    .christmas-vertical{
+        height: 1px;
+        width: 100%;
     }
 }

@@ -25,7 +25,7 @@ function ShowProduct({product, onClickProduct}){
         }
         return product.stock ?? 0
     }
-    const totalStock = getTotalStock(product)
+    const totalStock = 0 //getTotalStock(product)
     const getDisplayPrice = (product) => {
         if (product.variants && product.variants.length > 0) {
             return Math.min(...product.variants.map(v => v.price))
@@ -70,7 +70,7 @@ function ShowProduct({product, onClickProduct}){
         }
         setTouchStart(null)
     }
-    const discount = product.discount
+    const discount = 15 //product.discount
     return(
         <div className="christmas-product">
             <div 

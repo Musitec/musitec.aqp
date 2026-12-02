@@ -66,7 +66,7 @@ function SantaAnimation() {
         if (reducedMotion.matches) return
         let animationFrame
         let startTime = null
-        const amplitude = 5
+        const amplitude = 8
         const frequency = (2 * Math.PI) / 3
         const animate = (timestamp) => {
             if (startTime === null) {
