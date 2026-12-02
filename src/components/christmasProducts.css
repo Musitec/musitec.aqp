@@ -328,7 +328,7 @@
 @media (max-width: 600px){
     .christmas-product{
         flex-direction: column;
-        height: 400px;
+        height: 350px;
     }
     .christmas-vertical{
         height: 1px;
