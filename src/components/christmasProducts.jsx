@@ -25,7 +25,7 @@ function ShowProduct({product, onClickProduct}){
         }
         return product.stock ?? 0
     }
-    const totalStock = getTotalStock(product)
+    const totalStock = 8 //getTotalStock(product)
     const getDisplayPrice = (product) => {
         if (product.variants && product.variants.length > 0) {
             return Math.min(...product.variants.map(v => v.price))
