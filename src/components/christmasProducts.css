@@ -236,7 +236,6 @@
     overflow: hidden;
     margin-top: 10px;
 }
-
 .christmas-progress-fill {
     height: 100%;
     background: #c62828;
@@ -333,5 +332,11 @@
     .christmas-vertical{
         height: 1px;
         width: 100%;
+    }
+    .christmas-info button{
+        font-size: 12px;
+    }
+    .christmas-decoration-bottom {
+        font-size: 10px;
     }
 }
